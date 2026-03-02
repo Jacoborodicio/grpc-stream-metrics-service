@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.jacoborodicio";
+option java_outer_classname = "MonitoringGprProto";
+package monitoring;
+
+
+service Monitoring {
+    rpc StartMonitoring (MonitoringRequest) returns (stream MonitoringResponse) {}
+}
+
+message MonitoringRequest {
+    int32 interval = 1;
+}
+
+message MonitoringResponse {
+    float cpu_usage = 1;
+    string timestamp = 2;
+}
